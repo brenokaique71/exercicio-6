@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API de Cachorros</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      background-color: #ff9800;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      background-color: #e68900;
+    }
+    img {
+      max-width: 400px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>Veja um cachorro aleatório 🐶</h1>
+  <button onclick="carregarCachorro()">Mostrar outro cachorro</button>
+  <div id="dog-container"></div>
+
+  <script>
+    async function carregarCachorro() {
+      try {
+        const resposta = await fetch("https://dog.ceo/api/breeds/image/random");
+        const dados = await resposta.json();
+
+        const container = document.getElementById("dog-container");
+        container.innerHTML = `<img src="${dados.message}" alt="Cachorro aleatório">`;
+      } catch (erro) {
+        console.error("Erro ao carregar imagem do cachorro:", erro);
+      }
+    }
+
+    // Carrega um cachorro ao iniciar
+    carregarCachorro();
+  </script>
+</body>
+</html>
